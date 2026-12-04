@@ -133,18 +133,18 @@ app.put("/groups/:id", async (req, res) => {
   }
 });
 
-// app.delete("/groups/:id", async (req, res) => {
-//   try {
-//     const result = await groupCollection.deleteOne({
-//       _id: new ObjectId(req.params.id),
-//     });
-//     res.send(result);
-//   } catch (err) {
-//     res
-//       .status(500)
-//       .send({ message: "Failed to delete group", error: err.message });
-//   }
-// });
+app.delete("/groups/:id", async (req, res) => {
+  try {
+    const result = await groupCollection.deleteOne({
+      _id: new ObjectId(req.params.id),
+    });
+    res.send(result);
+  } catch (err) {
+    res
+      .status(500)
+      .send({ message: "Failed to delete group", error: err.message });
+  }
+});
 
 // app.post("/groups/:id/join", async (req, res) => {
 //   try {
