@@ -105,33 +105,33 @@ app.get("/groups/:id", verifyToken, async (req, res) => {
   }
 });
 
-// app.get("/my-groups/:email", async (req, res) => {
-//   try {
-//     const groups = await groupCollection
-//       .find({ userEmail: req.params.email })
-//       .sort({ createdAt: -1 })
-//       .toArray();
-//     res.send(groups);
-//   } catch (err) {
-//     res
-//       .status(500)
-//       .send({ message: "Failed to fetch groups", error: err.message });
-//   }
-// });
+app.get("/my-groups/:email", async (req, res) => {
+  try {
+    const groups = await groupCollection
+      .find({ userEmail: req.params.email })
+      .sort({ createdAt: -1 })
+      .toArray();
+    res.send(groups);
+  } catch (err) {
+    res
+      .status(500)
+      .send({ message: "Failed to fetch groups", error: err.message });
+  }
+});
 
-// app.put("/groups/:id", async (req, res) => {
-//   try {
-//     const result = await groupCollection.updateOne(
-//       { _id: new ObjectId(req.params.id) },
-//       { $set: req.body },
-//     );
-//     res.send(result);
-//   } catch (err) {
-//     res
-//       .status(500)
-//       .send({ message: "Failed to update group", error: err.message });
-//   }
-// });
+app.put("/groups/:id", async (req, res) => {
+  try {
+    const result = await groupCollection.updateOne(
+      { _id: new ObjectId(req.params.id) },
+      { $set: req.body },
+    );
+    res.send(result);
+  } catch (err) {
+    res
+      .status(500)
+      .send({ message: "Failed to update group", error: err.message });
+  }
+});
 
 // app.delete("/groups/:id", async (req, res) => {
 //   try {
