@@ -66,44 +66,44 @@ const verifyToken = async (req, res, next) => {
   }
 };
 
-// // ---------------- সব রাউটগুলো এখানে থাকবে ----------------
-// app.get("/", (req, res) => {
-//   res.send("Hello World from PH..");
-// });
+// ---------------- সব রাউটগুলো এখানে থাকবে ----------------
+app.get("/", (req, res) => {
+  res.send("Hello World from PH..");
+});
 
-// app.post("/groups", verifyToken, async (req, res) => {
-//   const data = req.body;
-//   const result = await groupCollection.insertOne(data);
-//   res.send(result);
-// });
+app.post("/groups", verifyToken, async (req, res) => {
+  const data = req.body;
+  const result = await groupCollection.insertOne(data);
+  res.send(result);
+});
 
-// app.get("/groups", verifyToken, async (req, res) => {
-//   try {
-//     const groups = await groupCollection
-//       .find()
-//       .sort({ createdAt: -1 })
-//       .toArray();
-//     res.send(groups);
-//   } catch (err) {
-//     res
-//       .status(500)
-//       .send({ message: "Failed to fetch groups", error: err.message });
-//   }
-// });
+app.get("/groups", verifyToken, async (req, res) => {
+  try {
+    const groups = await groupCollection
+      .find()
+      .sort({ createdAt: -1 })
+      .toArray();
+    res.send(groups);
+  } catch (err) {
+    res
+      .status(500)
+      .send({ message: "Failed to fetch groups", error: err.message });
+  }
+});
 
-// app.get("/groups/:id", verifyToken, async (req, res) => {
-//   try {
-//     const group = await groupCollection.findOne({
-//       _id: new ObjectId(req.params.id),
-//     });
-//     if (!group) return res.status(404).send({ message: "Group not found" });
-//     res.send(group);
-//   } catch (err) {
-//     res
-//       .status(500)
-//       .send({ message: "Failed to fetch group", error: err.message });
-//   }
-// });
+app.get("/groups/:id", verifyToken, async (req, res) => {
+  try {
+    const group = await groupCollection.findOne({
+      _id: new ObjectId(req.params.id),
+    });
+    if (!group) return res.status(404).send({ message: "Group not found" });
+    res.send(group);
+  } catch (err) {
+    res
+      .status(500)
+      .send({ message: "Failed to fetch group", error: err.message });
+  }
+});
 
 // app.get("/my-groups/:email", async (req, res) => {
 //   try {
