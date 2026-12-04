@@ -80,7 +80,7 @@ const SEED_EVENTS =
   },
   {
     "id": "evt-106",
-    "title": "Community Winter Relief Campaign",
+    "title": "Shared Kitchen Community Meal Prep",
     "eventType": "Winter Clothes Distribution",
     "date": "2026-12-30T10:00:00.000Z",
     "location": "Rajshahi Town Square",
@@ -246,13 +246,29 @@ app.get("/events", async (req, res) => {
 
     if (scope === "past") {
       const limit = Number(req.query.limit) || 0;
-      let cursor = eventsCollection
-        .find({ date: { $lt: todayIso } })
-        .sort({ date: -1 });
-      if (limit > 0) {
-        cursor = cursor.limit(limit);
+      const queryPast = async () => {
+        let cursor = eventsCollection
+          .find({ date: { $lt: todayIso } })
+          .sort({ date: -1 });
+        if (limit > 0) {
+          cursor = cursor.limit(limit);
+        }
+        return cursor.toArray();
+      };
+
+      let docs = await queryPast();
+      if (docs.length === 0) {
+        const pastSeeds = SEED_EVENTS.filter((evt) => evt.date < todayIso);
+        if (pastSeeds.length > 0) {
+          const seedDocs = pastSeeds.map((evt) => ({
+            ...evt,
+            createdAt: new Date(evt.date),
+            updatedAt: new Date(),
+          }));
+          await eventsCollection.insertMany(seedDocs);
+          docs = await queryPast();
+        }
       }
-      const docs = await cursor.toArray();
       return res.send({ events: docs.map(serializeEvent) });
     }
 
