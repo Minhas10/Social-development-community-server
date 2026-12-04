@@ -39,32 +39,32 @@ app.use(async (req, res, next) => {
   }
 });
 
-// //jwt middleware
-// const verifyToken = async (req, res, next) => {
-//   const authHeader = req.headers.authorization;
+//jwt middleware
+const verifyToken = async (req, res, next) => {
+  const authHeader = req.headers.authorization;
 
-//   if (!authHeader) {
-//     return res.status(401).send({ msg: "Unauthorized!" });
-//   }
+  if (!authHeader) {
+    return res.status(401).send({ msg: "Unauthorized!" });
+  }
 
-//   const token = authHeader.split(" ")[1];
+  const token = authHeader.split(" ")[1];
 
-//   if (!token) {
-//     return res.status(401).send({ msg: "Unauthorized!" });
-//   }
+  if (!token) {
+    return res.status(401).send({ msg: "Unauthorized!" });
+  }
 
-//   const JWKS = createRemoteJWKSet(
-//     new URL(`${process.env.CLIENT_URL}/api/auth/jwks`),
-//   );
+  const JWKS = createRemoteJWKSet(
+    new URL(`${process.env.CLIENT_URL}/api/auth/jwks`),
+  );
 
-//   try {
-//     const { payload } = await jwtVerify(token, JWKS);
+  try {
+    const { payload } = await jwtVerify(token, JWKS);
 
-//     next();
-//   } catch (error) {
-//     return res.status(500).send({ msg: "Server Error!" });
-//   }
-// };
+    next();
+  } catch (error) {
+    return res.status(500).send({ msg: "Server Error!" });
+  }
+};
 
 // // ---------------- সব রাউটগুলো এখানে থাকবে ----------------
 // app.get("/", (req, res) => {
