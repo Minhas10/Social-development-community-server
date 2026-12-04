@@ -30,14 +30,14 @@ async function connectToMongoDB() {
 }
 
 // একটি মিডলওয়্যার যা প্রতিটি রিকোয়েস্টের আগে ডাটাবেস কানেক্টেড কিনা নিশ্চিত করে
-// app.use(async (req, res, next) => {
-//   try {
-//     await connectToMongoDB();
-//     next();
-//   } catch (error) {
-//     res.status(500).json({ error: "Database connection failed" });
-//   }
-// });
+app.use(async (req, res, next) => {
+  try {
+    await connectToMongoDB();
+    next();
+  } catch (error) {
+    res.status(500).json({ error: "Database connection failed" });
+  }
+});
 
 // //jwt middleware
 // const verifyToken = async (req, res, next) => {
